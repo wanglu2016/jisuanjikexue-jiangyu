@@ -1,0 +1,14 @@
+安全|Security|有人存心捣乱的时候|maze
+accessmatrix|访问控制|1971|兰普森^1992|美|学|timesharing|谁，能对什么，做什么。画成一张表。
+saltzer|最小权限|1975|索尔策、施罗德|美|学|accessmatrix,multics|只给够用的那一点权力。八条原则，今天的事故大多还是违反了其中一条。
+creeper|爬行者|1971|托马斯|美|企|arpanet|第一个会自己在网上搬家的程序，只留下一句话：有本事来抓我。
+virus|计算机病毒|1984|科恩（弗雷德）|美|学|selfrep,halting,creeper|他给病毒下了定义，顺便证明：没有哪种杀毒软件能认出所有病毒。
+morrisworm|莫里斯蠕虫|1988|莫里斯|美|个|bufferoverflow,creeper|一个研究生想数数网上有多少台机器，写错一个数，瘫了大约一成的互联网。
+bufferoverflow|缓冲区溢出|1972|安德森报告|美|军|c,stack|往杯子里倒太多水，溢出来的改写了程序的下一步。五十多年了，还在出事。
+tls|TLS|1994|塔希尔·盖莫尔等|美|企|rsa,tcpip,browser|网址前面的那把小锁。
+captcha|验证码|2000|冯安等|美|学|turingtest|让人证明自己是人。后来机器做得比人好，它就只好去看你怎么移动鼠标。
+aslr|随机布置内存|2001|PaX 小组|国|众|bufferoverflow,virtualmem|每次开机都把家具换个地方摆，贼摸黑进来就得撞墙。
+stuxnet|震网|2010|美国与以色列（未承认）|美|军|virus|第一次，代码砸坏了真的机器：一千来台离心机。
+heartbleed|心脏出血|2014|梅塔等|芬|众|tls,bufferoverflow|忘了检查一个长度，六分之一的加密网站可能漏了钥匙。维护它的，只有一个全职的人。
+xz|xz 后门|2024|化名“贾谭”|国|个|linux,trust,cathedral|花两年多做义工，赢得信任，然后埋下后门。一个工程师嫌登录慢了半秒，揪了出来。
+glasswing|机器找漏洞|2026|Anthropic|美|企|codeagent,fuzz|一个模型读代码，几周找出几千个没人知道的漏洞，最老的一个在 OpenBSD 里藏了二十七年。它没有公开发布，先交给了修补的人。

@@ -1,0 +1,29 @@
+程序语言|Languages|怎样跟机器说话|syntax
+plankalkul|计划演算|1945|楚泽|德|个|zuse3,frege|战火里写在纸上的第一门高级语言，里面有一段下棋的程序。三十年后才发表，五十五年后才有人让它跑起来。
+assembly|汇编语言|1947|布思夫妇|英|学|edvac|用几个字母代替一串数字。
+fortran|Fortran|1957|巴克斯^1977等|美|企|a0|公式翻译器。十个人做了三年，非要让译出来的程序不比人手写的慢，大家才肯用。天气预报至今还在用它。
+lisp|Lisp|1958|麦卡锡^1971|美|学|lambda,linkedlist|程序和数据长得一样，全是括号。学生拿着论文里的一段定义，直接照抄成了解释器。
+algol|Algol 60|1960|欧美十三人委员会|国|标|bnf,fortran|用的人不多，学它的语言很多。霍尔说，它比大多数后来者都进步。
+cobol|COBOL|1959|霍珀、塞梅特等|美|军|a0|写得像英语公文。银行和社保局里，还有几千亿行在跑。
+apl|APL|1962|艾弗森^1979|加|企|array|一个怪符号顶别人一整段，得配专门的键盘。
+basic|BASIC|1964|凯梅尼、库尔茨|美|学|fortran,timesharing|给文科生准备的。后来成了每台家用电脑开机见到的第一样东西。
+simula|Simula|1967|达尔、尼高^2001|挪|学|algol|为了模拟港口的船和排队的人，写出了“对象”。
+pascal|Pascal|1970|沃思^1984|瑞|学|algol|专门用来教人好好写程序。
+c|C|1972|里奇^1983|美|企|unix,algol|离机器只隔一层纸。几乎所有操作系统都是用它写的，几乎所有内存漏洞也是。
+prolog|Prolog|1972|科尔默劳尔、科瓦尔斯基|法|学|resolution|只告诉它事实和规则，怎么推，它自己去想。
+smalltalk|Smalltalk|1972|凯^2003|美|企|simula,lisp|一切都是对象，对象之间只传消息。设想的用户是孩子。
+ml|ML|1973|米尔纳^1991|英|学|lcf,lambda|不用写类型，它自己能推出来。
+sql|SQL|1974|钱伯林、博伊斯|美|企|relational|说清楚要什么，不说怎么拿。五十年来，它送走了每一个说要取代它的。
+cpp|C++|1985|斯特劳斯特鲁普|美|企|c,simula|C 的速度，加上 Simula 的对象。没有人敢说自己全懂。
+erlang|Erlang|1986|阿姆斯特朗等|典|企|prolog,csp|为电话交换机写的：出了错就让它死，旁边的再把它拉起来。
+haskell|Haskell|1990|佩顿·琼斯等|国|学|ml,lambda|函数就是函数，不许偷偷改东西。连“打印一行字”都要想一想该怎么说。
+python|Python|1991|范罗苏姆|荷|个|c,lisp,abc-lang|圣诞假期闲着没事写的，名字取自一个喜剧团。用缩进代替括号，读起来像在读伪代码。
+abc-lang|ABC 语言|1987|默滕斯等|荷|学|pascal,basic|想让普通人也能写程序，做得很周到，没有人用。参与的人里有一个是范罗苏姆。
+java|Java|1995|高斯林|美|企|cpp,smalltalk,jit|写一次，到处跑。原本是给机顶盒写的。
+javascript|JavaScript|1995|艾奇|美|企|scheme,java,browser|十天写成。名字里的 Java 是蹭热度。二十年后它无处不在。
+scheme|Scheme|1975|斯蒂尔、萨斯曼|美|学|lisp,algol|把 Lisp 削到最小。教了一代人什么是程序。
+php|PHP|1995|勒多夫|加|个|c,cgi|本来只是个人主页的小工具，他自己说从没打算做一门语言。
+csharp|C#|2000|海尔斯伯格|美|企|java,cpp|微软自己的 Java。带队的人先前写过 Turbo Pascal，后来又写了 TypeScript。
+go|Go|2009|派克、汤普森^1983、格里泽默|美|企|c,csp|等一次漫长的 C++ 编译时聊出来的。
+rust|Rust|2010|霍尔（格雷登）|加|众|cpp,ml,llvm|他住的楼电梯死机，得爬二十一层。编译器盯住每一块内存归谁管，于是整整一类漏洞没了。
+typescript|TypeScript|2012|海尔斯伯格|美|企|javascript,csharp|给 JavaScript 补上类型。六年里，GitHub 上写它的人变成了原来的十二倍。

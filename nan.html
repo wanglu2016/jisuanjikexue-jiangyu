@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>难：换多快的机器也算不完｜计算机科学疆域图</title><meta name="description" content="有的题多十倍的数据只多花一步，有的题多一座城就要多等一辈子。在你自己的机器上试试。">
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="assets/base.css">
+<style>
+svg text{font:14px var(--sans);fill:var(--ink)}svg .d{fill:var(--dim);font-size:13px}.fw{width:100%;display:block}
+.ctl{margin:0 0 10px;gap:14px}.ctl input[type=range]{width:min(420px,70vw);accent-color:#b98309}.ctl b{font:400 32px/1 var(--dz);-webkit-font-smoothing:none}
+table{border-collapse:collapse;font-size:15px}td,th{padding:4px 22px 4px 0;border-bottom:1px solid var(--line);text-align:right;font-weight:400;white-space:nowrap}th{color:var(--dim);font-size:13px}td:first-child,th:first-child{text-align:left}td.g{color:var(--dim)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;align-items:start}#tour{width:300px;height:300px;background:var(--panel);border:1px solid var(--line)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.tri h3{margin:0 0 2px}.tri p{margin:0 0 6px}
+.mp{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:26px;align-items:start}.mp .say{background:var(--panel);border:1px solid var(--line);padding:12px 16px;min-height:190px}.mp .say h3{font:400 32px/1.25 var(--dz);-webkit-font-smoothing:none;margin:0 0 6px}#map g[data-i]{cursor:pointer}
+@media(max-width:900px){.two,.tri,.mp{grid-template-columns:minmax(0,1fr)}.sc{overflow-x:auto}.sc svg{min-width:720px}td,th{padding-right:12px;font-size:13.5px}}
+</style></head><body><div class="page"><h1>难</h1>
+<p class="lead">有的题，数据多十倍，只多花几步。有的题，多加一座城，就要多等一辈子。快慢的差别不在机器，在题目自己身上。</p>
+<h2>算得完吗</h2>
+<div class="row ctl"><label>有 <b id="nv">20</b> 样东西<br><input id="n" type="range" min="0.7" max="9" step="0.01" value="1.3" aria-label="有多少样东西"></label></div>
+<div class="row ctl" id="mc" role="group" aria-label="谁来算"></div>
+<div class="sc"><svg class="fw" id="t" viewBox="0 0 1190 330" role="img" aria-label="各种题目要花的时间"></svg></div>
+<p class="note">横轴按倍数走，往右挪同样一段，就是多了同样多倍。“你这台”的速度是刚刚在你的浏览器里量的。超级计算机按每秒 1.8×10¹⁸ 步算，最后一档是把看得见的宇宙里每个原子都换成一台。</p>
+<h2>在你的机器上真跑一次</h2>
+<p class="lead">一个推销员要走遍几座城再回来，怎样走最短？左边的办法是把所有走法挨个试一遍，右边的办法是记住每一小块的最好走法，再拼起来。两边的答案一样。</p>
+<div class="two"><div><div class="row ctl"><button class="btn main" id="go">开始</button><span id="gs"></span></div><table id="tt"></table><p class="note" id="tn"></p></div><canvas id="tour" width="600" height="600" aria-label="目前找到的最短路线"></canvas></div>
+<h2>最难的题，挤在一条缝里</h2>
+<p class="lead">随便出一道逻辑谜题：<span id="vn">50</span> 个开关，每条要求管三个。要求少，随便一拨就对；要求多，很快就看出没有解。最费劲的恰好在交界处，每个开关摊上大约 4.3 条要求的地方。水在零度结冰，这里也是一样。</p>
+<div class="row ctl"><button class="btn main" id="sat">出题，现场解</button><span id="ss"></span></div>
+<div class="sc"><svg class="fw" id="ph" viewBox="0 0 1190 400" role="img" aria-label="可解的比例与求解的步数"></svg></div>
+<p class="note">解法是 1962 年的“猜一个，推到头，错了退回来”。每个点是现场随机出的几十道题。开关越多，缝越窄，峰越高。</p>
+<h2>纪录</h2>
+<div class="tri"><div><h3>矩阵乘法的指数</h3><p class="note">越低越好，没有人知道能不能到 2</p><svg class="fw" id="r1" viewBox="0 0 380 300"></svg></div><div><h3>拆开的最大的数</h3><p class="note">单位是二进制位，锁住网站的钥匙是 2048 位</p><svg class="fw" id="r2" viewBox="0 0 380 300"></svg></div><div><h3>推销员最多走几座城</h3><p class="note">证明了确实最短的。纵轴每格十倍</p><svg class="fw" id="r3" viewBox="0 0 380 300"></svg></div></div>
+<p class="note">推销员问题至今没有快办法，可是从 49 座城走到了 85,900 座。说一类题难，说的是最坏的那几道；真碰上的那一道，往往有得商量。矩阵乘法最后那个空心点是 2026 年 10 月 OpenAI 的模型给出的四分之九，还没有正式发表，已有数学家另写了一份更简单的证明。两个新的分解纪录都出在 2026 年 9 月，用的还是老办法，只是有人让 AI 把程序搬到了显卡上，2048 位的钥匙不受影响。</p>
+<h2>难度的地图</h2>
+<p class="lead">一圈套一圈，越往外越难。虚线的意思是：人人都相信这两圈不一样大，可是没有人能证明。</p>
+<div class="mp"><div class="sc"><svg class="fw" id="map" viewBox="0 0 860 560"></svg></div><div class="say" id="ms"></div></div>
+<h2>数据从哪里来</h2>
+<p class="note">矩阵乘法：<a href="https://en.wikipedia.org/wiki/Computational_complexity_of_matrix_multiplication">维基百科的年表</a>，2026 年的见 <a href="https://arxiv.org/abs/2608.16884">arXiv 2608.16884</a> 与 <a href="https://arxiv.org/abs/2611.09716">2611.09716</a>。分解：<a href="https://en.wikipedia.org/wiki/Integer_factorization_records">分解纪录</a>与 <a href="https://en.wikipedia.org/wiki/RSA_numbers">RSA 数</a>。推销员：<a href="https://www.math.uwaterloo.ca/tsp/">滑铁卢大学的 TSP 页</a>。前三节都在你的浏览器里现算。</p>
+<div class="foot"></div></div>
+<script src="assets/nav.js"></script><script src="assets/nan.js"></script></body></html>

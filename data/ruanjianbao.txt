@@ -1,0 +1,68 @@
+gcc-16-base	编译器的版权声明和目录，一行代码也没有。规矩是谁都得带上它
+libc-gconv-modules-extra	各国旧编码互相转换的表，GB18030 就在里面
+libc6	C 语言的标准库。开文件、要内存、打印一行字，都得先问它
+libgcc-s1	编译器替你悄悄补上的小零件，除法、异常都在这儿
+zlib1g	1995 年的压缩库，两个人写的。png、zip、网页、git 都离不开它
+libzstd1	脸书的压缩库，又快又小，这几年挤进了地基
+libbz2-1.0	1996 年一个人写的压缩库
+libstdc++6	C++ 的标准库
+libffi8	让 Python 这样的语言能叫得动 C 写的东西
+libdb5.3t64	一个很老的嵌入式数据库，换了东家改了许可，大家都想搬走，搬了十几年
+libssl3t64	网址前面那把小锁，心脏出血就出在它的前辈身上
+openssl-provider-legacy	过时的密码算法，留着打开旧门
+libtinfo6	知道每种终端怎样换行、怎样变色，最早的终端是七十年代的
+debconf	安装时问你问题的那个窗口
+libpcre2-8-0	正则表达式。作者写了四十多年程序，一个人维护了二十几年
+libcrypt1	把你的登录密码搅碎
+libncursesw6	在黑窗口里画出框和菜单
+libselinux1	美国国家安全局开放出来的访问控制
+libexpat1	读 XML 的库，1998 年写的，常年只有一两个人在管
+libgmp10	很大很大的整数怎样加减乘除
+libmd0	几种散列指纹
+liblzma5	xz。2024 年，有人花两年多混成维护者，在这里埋了后门
+libatomic1	几个核同时改一个数时，不出乱子
+libuuid1	给每样东西发一个不会重复的号
+libsystemd0	和系统总管说话用的。xz 的后门就是借它这条路，绕到登录程序那里去的
+libbsd0	从另一支 Unix 借来的小函数
+readline-common	你在命令行里按上箭头，出来上一条命令，是它
+libreadline8t64	同上，真正干活的部分
+libsqlite3-0	世界上用得最多的数据库，主要是三个人在写
+libbrotli1	谷歌的压缩库，网页常用
+libxml2-16	读 XML 的另一个库。2025 年，唯一的维护者说他不想再替大公司白干了
+tzdata	全世界每个地方的时区和夏令时，几十年的历史都记着。靠一个邮件列表的志愿者更新
+libacl1	谁能看哪个文件
+libcom-err2	统一报错的说法
+libkeyutils1	在内核里存钥匙
+libkrb5-3	麻省理工的身份认证，1988 年就有了
+libglib2.0-0t64	Linux 桌面的公共零件
+libx11-6	1984 年的窗口系统，还在画你的窗口
+libunistring5	处理全世界的文字
+libgnutls30t64	另一把小锁
+libpng16-16t64	读写 png 图片
+libfreetype6	把字体的曲线变成屏幕上的点。你在电脑上看的字，多半经过它
+libfontconfig1	想要一个字体，它替你去找
+fonts-dejavu-core	一套字体，能让一万多个软件倒下
+perl-base	八十年代的脚本语言，安装程序还在用它写
+python3	最多的胶水
+python3.14	最多的胶水，具体到版本
+libharfbuzz0b	阿拉伯文、印地文的字母要连着写、换着位置写，由它来排
+libjpeg-turbo8	读写照片
+adduser	添一个用户
+coreutils	ls、cp、rm，最早的那些命令
+passwd	改密码
+binutils-common	汇编器和链接器
+libnghttp2-14	新一代的网页协议
+libicu78	各国的日期、排序、大小写该怎么写
+libjansson4	读 JSON
+netbase	一张纸，写着哪个端口归谁
+media-types	一张纸，写着哪种后缀是什么文件
+libp11-kit0	和智能卡、密钥盒说话
+libgomp1	让一段循环分给几个核一起跑
+perl	八十年代的脚本语言，还在很多角落里干活
+curl	取一个网址的东西。主要作者写了将近三十年
+git	托瓦兹十天写成的版本管理
+bash	你打命令的地方
+sl	把 ls 打反了，就有一列火车开过去
+cowsay	一头牛替你说话
+nodejs	在浏览器外面跑 JavaScript
+npm	JavaScript 的包管理器，它自己先要带上将近四百个包

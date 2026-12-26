@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学诗：从乱码到律诗｜计算机科学疆域图</title><meta name="description" content="一个三百万参数的小模型，读十六万首唐宋诗，只练一件事：猜下一个字。看它先学会什么，后学会什么，再打开盖子找出专管押韵的那一处。">
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="assets/base.css">
+<style>
+.gx{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:40px;align-items:start}
+.big{font:400 32px/46px var(--dz);-webkit-font-smoothing:none;min-height:184px;overflow-wrap:anywhere}.sm{font:400 16px/25px var(--dz);-webkit-font-smoothing:none;color:#3d3949;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.sm div{overflow-wrap:anywhere}
+.ctl input[type=range]{width:min(420px,60vw);accent-color:#b98309}svg text{font:14px var(--sans);fill:var(--ink)}svg .d{fill:var(--dim);font-size:13px}.fw{width:100%;display:block}
+.wr{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:26px;align-items:start;margin-top:14px}
+#poem{background:var(--panel);border:1px solid var(--line);min-height:420px;padding:26px 24px;display:flex;flex-direction:row-reverse;gap:12px;justify-content:center;align-items:flex-start;overflow-x:auto}
+#poem .ln{display:flex;flex-direction:column}#poem button{font:400 32px/42px var(--dz);-webkit-font-smoothing:none;width:44px;height:44px;border:0;background:none;padding:0;position:relative}#poem button.p{height:26px;font-size:16px;line-height:26px;color:var(--dim)}#poem button:hover{background:#f3e7c5}#poem button.on{background:var(--epoxy);color:#fff}#poem button.gv{color:var(--goldink)}#poem .ry{font:13px/18px var(--sans);text-align:center;color:var(--dim);width:44px;margin-top:4px}
+.in{background:var(--panel);border:1px solid var(--line);padding:12px 16px;min-height:420px}.in h3{margin:0 0 6px;font-size:15px}.in h3:not(:first-child){margin-top:18px}
+.cd{display:grid;grid-template-columns:24px 1fr 52px;gap:1px 8px;align-items:center}.cd span{font:16px/22px var(--dz);-webkit-font-smoothing:none}.cd i{display:block;height:9px;background:#9db7e6}.cd i.on{background:#b87a00}.cd b{font-weight:400;font-size:13px;text-align:right}
+.ly{display:grid;grid-template-columns:62px 1fr;gap:0 10px;font-size:13.5px}.ly span:nth-child(2n){font:16px/24px var(--dz);-webkit-font-smoothing:none;letter-spacing:6px}
+#eye{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}#eye button{height:26px;border:1px solid #c9cecc;font-size:12.5px;padding:0;background:#fff}#eye button.on{outline:2px solid var(--ink)}#eye button.x{background:#dcdfde;color:#8b8896;text-decoration:line-through}
+#nu{width:100%;image-rendering:pixelated;display:block;background:#0f0c17}
+#mp{width:100%;height:600px;display:block;cursor:crosshair;touch-action:pan-y}
+.ctl select,.ctl input[type=text]{border:1px solid #a9aeb0;padding:5px 9px;background:#fff;border-radius:2px}
+@media(max-width:940px){.gx,.wr{grid-template-columns:minmax(0,1fr)}#poem{min-height:0;padding:16px 8px;gap:4px;justify-content:flex-start}#mp{height:430px}.big{font-size:32px}}
+</style></head><body><div class="page"><h1>学诗</h1>
+<p class="lead">今天的大模型，底子只练一件事：猜下一个字。我照这个办法从零养了一个小的，三百万个参数，读了十六万首唐诗宋诗。没有告诉它什么叫一句，什么叫平仄，什么叫押韵。下面是它一路上写的东西。</p>
+<h2>先学会什么，后学会什么</h2>
+<div class="row ctl"><label>练到第 <b id="st"></b> 步　<input id="ck" type="range" min="0" step="1" aria-label="训练到第几步"></label><button class="btn" id="mo">同一步再看几首</button></div>
+<div class="gx"><div><div class="big" id="b1"></div><div class="sm" id="b2"></div></div><div><svg class="fw" id="cu" viewBox="0 0 640 390" role="img" aria-label="断句、平仄、押韵随训练步数的变化"></svg></div></div>
+<p class="note" id="cn"></p>
+<h2>你起个头，它接着写</h2>
+<div class="row ctl"><select id="ty" aria-label="体裁"><option value="0">五言绝句</option><option value="1" selected>七言绝句</option><option value="2">五言律诗</option><option value="3">七言律诗</option></select><input type="text" id="hd" size="14" placeholder="开头几个字，可不填" aria-label="开头"><label>胆子 <input type="range" id="te" min="0.2" max="1.4" step="0.05" value="0.8" style="width:120px" aria-label="胆子大小"></label><button class="btn main" id="go">写一首</button><button class="btn" id="cz">藏头</button><span id="ws" style="color:var(--dim)"></span></div>
+<div class="wr"><div><div id="poem" aria-live="polite"></div><p class="note">点一个字，右边是写它之前那一刻，模型心里的样子。前面的字颜色越深，它看得越重。</p></div><div class="in" id="in"></div></div>
+<h2>三十只眼睛里，有一只专管押韵</h2>
+<p class="lead">它每写一个字，都用三十只“眼睛”回头看前面写过的字，每只看法不同，全是自己练出来的。我量了一遍：快要写到韵脚时，<b id="he"></b>把大半的目光放在上一个韵脚上。把它蒙住，别的都不动，再让它写。</p>
+<p class="lead">它是先学会看，后学会用的。练到第 450 步，这只眼睛已经把七成多的目光放在上一个韵脚上，押得上的却只有 5%，和瞎蒙一样；又过了两百来步，才明白看了有什么用。上面那张图里的灰色虚线就是它。</p>
+<div class="sc"><svg class="fw" id="ab" viewBox="0 0 1190 250" role="img" aria-label="蒙住不同的眼睛以后，断句、平仄、押韵的变化"></svg></div>
+<p class="row"><button class="btn" id="mask">蒙住这只眼睛，在上面自己试试</button></p>
+<h2>它心里的字</h2>
+<p class="lead">练之前，每个字是一串随机数。练完以后，用法相近的字自己挨到了一起。没有人给过它字典。点一个字，看谁离它最近。</p>
+<canvas id="mp" aria-label="九百个常用字的分布"></canvas><p id="nb" style="font:400 32px/1.5 var(--dz);-webkit-font-smoothing:none;margin:8px 0 0;min-height:48px"></p>
+<h2>底细</h2>
+<p id="di"></p>
+<p class="note">分数是这样算的：每个检查点让它自由写六百首。断句，是逗号句号落在该落的地方，字数句数也对。平仄，是上下两句第二、四、六字平仄相反的比例，瞎写也有五成。押韵，是双句末一字在平水韵里同韵，韵书由《广韵》的音韵地位合并得来。古人的分数用没有给它看过的三千首来算；古人也有借韵、拗句，所以不是满分。</p>
+<p class="note">它不懂自己写的是什么。字句常常好看，连起来未必通；写到人名地名，全是凑的。练习用的诗里宋诗占八成，所以宋味重。</p>
+<h2>数据从哪里来</h2>
+<p class="note">诗：<a href="https://github.com/chinese-poetry/chinese-poetry">chinese-poetry</a>（MIT）的全唐诗、全宋诗，挑出整齐的绝句律诗，转成简体，去掉含生僻字的。音韵：<a href="https://github.com/nk2028/tshet-uinh-js">tshet-uinh</a>（MIT）。训练、量化、统计的代码在 <a href="https://github.com/wanglu2016/jisuanjikexue-jiangyu/tree/main/tools/shi">tools/shi</a>，推理是 <a href="https://github.com/wanglu2016/jisuanjikexue-jiangyu/blob/main/tools/shi.c">一份 C</a>，编成 WebAssembly 在你的浏览器里跑，不联网。</p>
+<div class="foot"></div></div>
+<script src="assets/nav.js"></script><script src="assets/d-shi-ck.js"></script><script src="assets/d-shi-wasm.js"></script><script src="assets/xueshi.js"></script></body></html>

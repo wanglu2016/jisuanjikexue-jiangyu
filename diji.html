@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地基：抽掉一块，塌多少｜计算机科学疆域图</title><meta name="description" content="一套 Linux 的七万三千个软件包，砌成一面墙。抽掉一块，看塌掉多少。">
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="assets/base.css">
+<style>
+#w{width:100%;display:block;cursor:pointer}.wl{position:relative}#tip{position:absolute;background:var(--epoxy);color:#fff;font-size:13.5px;line-height:1.5;padding:3px 9px;pointer-events:none;white-space:nowrap;z-index:3}
+.bang{display:grid;grid-template-columns:auto 1fr;gap:4px 26px;align-items:center;min-height:118px;margin:14px 0 10px}.bang b.n{font:400 64px/64px var(--dz);-webkit-font-smoothing:none}.bang p{margin:0;max-width:46em}
+.find2{position:relative}.find2 input{width:230px;border:1px solid #a9aeb0;padding:5px 10px;border-radius:2px}#h2{position:absolute;top:36px;left:0;width:300px;background:#fff;border:1px solid #a9aeb0;z-index:5}#h2 button{display:block;width:100%;text-align:left;border:0;background:none;padding:4px 10px}#h2 button:hover{background:#f3e7c5}
+.key{display:flex;gap:16px;font-size:13.5px;flex-wrap:wrap;margin:10px 0 6px}.key i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:5px 14px 5px 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}th{color:var(--dim);font-size:13px}td.r,th.r{text-align:right;white-space:nowrap}td button{border:0;background:none;padding:0;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+#db{width:100%;display:block}#db text{font:14px var(--sans)}
+@media(max-width:700px){.bang{grid-template-columns:1fr}.bang b.n{font-size:48px;line-height:52px}.hide{display:none}}
+</style></head><body><div class="page"><h1>地基</h1>
+<p class="lead">今天的软件都是搭在别人的软件上的。这面墙是 2026 年 4 月发布的那一版 Ubuntu Linux，一块砖是一个软件包，一共 <b id="n1"></b> 块。底下的大石头，是被最多人靠着的；顶上的沙子，没有人靠它。<b>点一块，把它抽掉。</b></p>
+<div class="row"><div class="find2"><input id="q" type="search" placeholder="找软件包，如 firefox" autocomplete="off" aria-label="找软件包"><div id="h2" hidden></div></div><span id="qk" class="row"></span><button class="btn main" id="back">砌回去</button></div>
+<div class="bang" aria-live="polite"><b class="n" id="bn">0</b><p id="bt">还没有塌。</p></div>
+<div class="wl"><canvas id="w"></canvas><div id="tip" hidden></div></div>
+<div class="key" id="key"></div>
+<p class="note">“塌”是说：它没了，这些软件按现在的写法就装不上，也跑不起来。有的本来可以换一家供货，这里没有替它们找；两个包写“甲或乙都行”时，只算了排在前面的那个。所以数字偏悲观。</p>
+<h2>装一样东西，要搬进来多少</h2>
+<p class="lead">空心是 2014 年那一版，实心是 2026 年这一版。数的是连同它靠着的、它靠着的又靠着的，一共要带上多少个包。</p>
+<div class="sc"><svg id="db" viewBox="0 0 1190 540" role="img" aria-label="装一个软件要带上多少个包，2014 与 2026"></svg></div>
+<h2>最底下的二十四块</h2><table id="tb"></table>
+<h2>数据从哪里来</h2>
+<p class="note">Ubuntu 软件源的包目录，main 与 universe 两部分，amd64：26.04（resolute）和 14.04（trusty），2026 年 12 月 26 日取。只算“必须有”的依赖，不算推荐和建议。依赖成环的，当成一整块。算法在 <a href="https://github.com/wanglu2016/jisuanjikexue-jiangyu/blob/main/tools/diji.py">tools/diji.py</a>。</p>
+<div class="foot"></div></div>
+<script src="assets/nav.js"></script><script src="assets/d-diji.js"></script><script src="assets/d-diji2.js"></script><script src="assets/diji.js"></script></body></html>

@@ -1,0 +1,17 @@
+数据库|Databases|几亿条里找一条，还不能记错|btree
+ids|导航式数据库|1964|巴赫曼^1973|美|企|harddisk,linkedlist|顺着指针一条条走过去找。他得奖时说，程序员是航海家。
+relational|关系模型|1970|科德^1981|英|企|ids,frege|把数据摆成一张张表，用逻辑去问，别管它存在哪儿。他的东家起初不感兴趣。
+er|实体联系图|1976|陈品山|美|学|relational|方框是东西，菱形是关系。他说这个想法和汉字有关。
+systemr|System R|1974|IBM 圣何塞|美|企|relational,sql|证明表格那一套真能跑得快。
+ingres|Ingres|1974|斯通布雷克^2014、王佑曾|美|学|relational,unix|伯克利的师生读了 IBM 的论文，自己动手也做了一个。
+optimizer-db|查询优化|1979|塞林格等|美|企|systemr,bellman|同一句话有几千种查法，先估一估哪种最省。
+transaction|事务|1976|格雷^1998|美|企|systemr,deadlock|要么全做，要么全不做。你转账时停电，钱不会丢在半路。
+wal|先记日志|1992|莫汉等|美|企|transaction|动手以前先写下打算干什么。死机醒来，翻开日记接着干。
+postgres|Postgres|1986|斯通布雷克^2014|美|学|ingres|名字的意思就是 Ingres 之后。免费，越老越受欢迎。
+olap|列式存储|2005|斯通布雷克^2014等|美|学|relational,arith|按列放，不按行放。算平均工资时，用不着把每个人的住址也搬出来。
+sqlite|SQLite|2000|希普|美|个|btree,sql|装在每部手机、每个浏览器里，世界上用得最多的数据库。主要是三个人在写。
+bigtable|Bigtable|2006|谷歌|美|企|gfs,logstruct,btree|几千台机器合成一张大表。
+lsm|日志合并树|1996|奥尼尔等|美|学|btree,logstruct|先在内存里攒着，攒够了一次写下去。写得多的地方都用它。
+dynamo|Dynamo|2007|亚马逊|美|企|consistenthash,cap|购物车宁可多出一件，也不能打不开。
+spanner|Spanner|2012|谷歌|美|企|bigtable,paxos,transaction|用原子钟和卫星对时，让全世界的机房对“先后”有一致的说法。
+vectordb|向量检索|2016|马利科夫、亚舒宁|俄|学|lsh,skiplist,word2vec|按意思相近去找，不按字面相同去找。

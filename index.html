@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>计算机科学疆域图</title>
+<meta name="description" content="一颗正在运行的芯片：512 个发现是 512 个单元，三十国是三十个分区。拖动年份看它长大，放大看它们自己在跑。">
+<meta property="og:title" content="计算机科学疆域图"><meta property="og:image" content="https://wanglu2016.github.io/jisuanjikexue-jiangyu/assets/preview.jpg">
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="assets/map.css"></head>
+<body class="map">
+<main>
+<section class="die" aria-label="芯片地图">
+ <canvas id="gl"></canvas><canvas id="lab" tabindex="0" aria-label="地图，可拖动缩放；方向键平移，加减号缩放"></canvas>
+ <div class="yr"><b class="dz" id="yr">2026</b><span id="yn"></span></div>
+ <div class="tools"><div class="seg" id="mode" role="group" aria-label="颜色看什么"></div><div class="seg" role="group" aria-label="缩放"><button id="zi" aria-label="放大">+</button><button id="zo" aria-label="缩小">−</button><button id="zf">全图</button></div></div>
+ <div class="legend" id="legend"></div>
+ <div class="hint" id="hint">滚轮或双指放大：单元里的画面是那个算法自己在跑</div>
+</section>
+<aside><div class="find"><input id="q" type="search" placeholder="找发现、人、国，如 图灵、排序、Unix" autocomplete="off" aria-label="搜索"><div id="hits" hidden></div></div>
+ <div class="tabs" role="tablist" id="tabs"></div><div id="pane"></div></aside>
+<footer class="time"><button id="play" aria-label="播放">▶</button><canvas id="tl" tabindex="0" role="slider" aria-label="年份" aria-valuemin="-350" aria-valuemax="2026"></canvas></footer>
+</main>
+<script src="assets/nav.js"></script><script src="assets/d-map.js"></script><script src="assets/d-lu.js"></script><script src="assets/live.js"></script><script src="assets/map.js"></script>
+</body></html>
